@@ -46,8 +46,8 @@ Item {
     readonly property int textInset: sideInset + (cellSize - markSize) / 2
     readonly property int cellSize: 42
     readonly property int markSize: 34
-    // A day's mark is a pill as tall as its date and the dot beneath it,
-    // so today's fill holds its dot instead of crowding it.
+    // A day's mark is a circle; one carrying a dot is a pill as tall as
+    // its date and the dot beneath it, so today's fill holds its dot.
     readonly property int markHeight: 38
     readonly property int topSpacing: 12
     readonly property int bottomSpacing: 24
@@ -268,7 +268,7 @@ Item {
                             visible: cell.inMonth
                             anchors.centerIn: parent
                             width: page.markSize
-                            height: page.markHeight
+                            height: cell.events.length > 0 ? page.markHeight : page.markSize
                             radius: width / 2
                             color: cell.isToday ? page.accentColor
                                 : cell.isSelected ? tone.wash(0.24)
@@ -282,9 +282,9 @@ Item {
                             objectName: "temperance-calendar-number"
                             visible: cell.inMonth
                             anchors.horizontalCenter: mark.horizontalCenter
-                            // Centred on the pill's upper part, above the dot.
+                            // Centred in the circle, or on the pill's upper part, above the dot.
                             anchors.verticalCenter: mark.top
-                            anchors.verticalCenterOffset: page.markSize / 2 - 2
+                            anchors.verticalCenterOffset: page.markSize / 2 - (cell.events.length > 0 ? 2 : 0)
                             text: cell.modelData
                             font.family: Kirigami.Theme.defaultFont.family
                             font.pixelSize: 15

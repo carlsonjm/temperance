@@ -113,7 +113,12 @@ int main(int argc, char **argv)
         const qreal nextTop = markOf(dayCell(page, 13))->mapToItem(page, QPointF(0, 0)).y();
         const qreal top = markOf(sunday)->mapToItem(page, QPointF(0, 0)).y();
         check(std::abs(nextLeft - left - markOf(sunday)->width() - 8) < 0.5, QStringLiteral("circles are 8 px apart across"));
-        check(std::abs(nextTop - top - markOf(sunday)->height() - 4) < 0.5, QStringLiteral("marks are 4 px apart down"));
+        check(std::abs(nextTop - top - 42) < 0.5, QStringLiteral("rows are 42 px apart"));
+        // A day with no dot is a circle; one with a dot, a pill holding it.
+        QQuickItem *sundayDot = child(sunday, QStringLiteral("temperance-calendar-dot"));
+        const bool dotted = sundayDot && sundayDot->isVisible();
+        check(dotted ? markOf(sunday)->height() > markOf(sunday)->width() : markOf(sunday)->height() == markOf(sunday)->width(),
+              QStringLiteral("the 6th's mark is %1 x %2").arg(markOf(sunday)->width()).arg(markOf(sunday)->height()));
     } else {
         check(false, QStringLiteral("the 6th and 12th are in the grid"));
     }
