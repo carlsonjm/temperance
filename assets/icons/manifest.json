@@ -27,8 +27,8 @@
     "back": "chevron-left",
     "performance": "gauge",
     "keep-awake": "coffee",
-    "calendar-larger": "maximize-2",
-    "calendar-smaller": "minimize-2"
+    "calendar-larger": "suite/shuffle-expand",
+    "calendar-smaller": "suite/shuffle-make-smaller"
   },
   "exceptions": {
     "notification-animated": "qml/BellGlyph.qml (Lucide-derived segmented geometry for clapper and slash animation)",

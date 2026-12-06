@@ -500,7 +500,7 @@ Item {
                         text: i18n("Smaller calendar")
                         Accessible.name: text
                         contentItem: SuiteIcon {
-                            glyph: "minimize-2"
+                            glyph: "shuffle-make-smaller"
                             glyphInset: 1
                             implicitWidth: 18
                             implicitHeight: 18

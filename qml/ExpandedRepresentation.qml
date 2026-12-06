@@ -512,7 +512,7 @@ Item {
                         CalendarArrow {
                             objectName: "temperance-calendar-larger"
                             visible: !popup.calendarWide
-                            glyph: "maximize-2"
+                            glyph: "shuffle-expand"
                             text: i18n("Larger calendar")
                             onClicked: Plasmoid.configuration.calendarCompact = false
                         }
