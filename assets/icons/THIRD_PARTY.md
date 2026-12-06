@@ -20,3 +20,8 @@ set where the bold one has no drawing. `tools/status-glyphs.py` copies them and
 paints Colloid's `#363636` Ghost White; geometry is unchanged. Colloid is
 licensed under the GNU General Public License version 3, in
 `../../LICENSES/GPL-3.0-only.txt`.
+
+`suite/` holds marks from the suite's own window set, not Lucide:
+`shuffle-expand` and `shuffle-make-smaller` grow and shrink the calendar. The
+set draws a direction as one chevron in a rounded 2.25 line; the same names
+mean the same action in every component.

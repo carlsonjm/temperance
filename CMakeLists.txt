@@ -186,8 +186,9 @@ plasma_add_applet(co.goodinput.temperance
         assets/icons/lucide/cloud-sun.svg
         assets/icons/lucide/gauge.svg
         assets/icons/lucide/coffee.svg
-        assets/icons/lucide/maximize-2.svg
-        assets/icons/lucide/minimize-2.svg
+        # The suite's own window set: a panel grows and shrinks by chevrons.
+        assets/icons/suite/shuffle-expand.svg
+        assets/icons/suite/shuffle-make-smaller.svg
         # Status icons from Colloid, copied by tools/status-glyphs.py.
         assets/icons/colloid/nm-signal-0-symbolic.svg
         assets/icons/colloid/nm-signal-0-secure-symbolic.svg
