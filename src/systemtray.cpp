@@ -723,8 +723,13 @@ void SystemTray::showPlasmoidMenu(QQuickItem *appletInterface, int x, int y)
 
     Q_EMIT applet->contextualActionsAboutToShow();
     const auto contextActions = applet->contextualActions();
+    // Plasma's on-screen keyboard entry offers "Disabled" first, under the
+    // finger that held it open, and once chosen no tap, tray or Control
+    // Center press brings the keys back. Status leaves that choice to System
+    // Settings.
+    const bool keysEntry = applet->pluginMetaData().pluginId() == u"org.kde.plasma.manage-inputmethod"_s;
     for (QAction *action : contextActions) {
-        if (action) {
+        if (action && !(keysEntry && action->icon().name() == u"edit-none-symbolic"_s)) {
             desktopMenu->addAction(action);
         }
     }
